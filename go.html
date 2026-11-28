@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>SMART COMPANY AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#e6e6e6;font-family:Arial,sans-serif;min-height:100vh;padding:16px;max-width:700px;margin:auto}
+h1{text-align:center;letter-spacing:3px;font-size:22px;background:linear-gradient(#fff,#8a8a8a);-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0 2px}
+.sub{text-align:center;color:#777;font-size:13px;margin-bottom:16px}
+.box{background:#0e0e0e;border:1px solid #3a3a3a;border-radius:14px;padding:14px;margin-bottom:14px}
+textarea,input{width:100%;background:#000;color:#fff;border:1px solid #666;border-radius:10px;padding:10px;font-size:14px;font-family:inherit;margin-bottom:8px}
+textarea{min-height:80px;font-size:15px}
+button{width:100%;margin-top:8px;padding:12px;background:linear-gradient(#e0e0e0,#8a8a8a);color:#000;font-weight:bold;border:none;border-radius:10px;font-size:16px}
+button:disabled{opacity:.5}
+.alt{background:#222;color:#e0e0e0;border:1px solid #777}
+.dept{border-right:3px solid #c0c0c0;padding:10px;margin-top:10px;background:#080808;border-radius:8px;font-size:14px;line-height:1.7}
+.dept h3{color:#d0d0d0;font-size:15px;margin-bottom:6px}
+.wait{color:#888}
+.src{font-size:12px;margin-top:6px}.src a{color:#9ab;display:block;word-break:break-all}
+.dec{display:flex;gap:8px;align-items:center;margin-top:8px;padding:8px;border:1px solid #555;border-radius:8px;font-size:14px}
+.dec span{flex:1}.dec button{width:auto;margin:0;padding:6px 12px;font-size:13px}
+.no{background:#444!important;color:#fff!important}
+.ok{color:#7fdc7f}.rej{color:#e07070}
+.hist{font-size:13px;color:#aaa;padding:8px;border-bottom:1px solid #222}
+.tag{font-size:11px;color:#7fdc7f}
+</style>
+</head>
+<body>
+<h1>SMART COMPANY AI</h1>
+<div class="sub">شركتك الذكية • تبحث في النت • أنت صاحب القرار</div>
+
+<div class="box" id="keybox">
+  <b>🔑 مفتاح Gemini (مرة واحدة)</b>
+  <p style="font-size:12px;color:#888;margin:6px 0">من aistudio.google.com ← Get API key. يتحفظ في هاتفك فقط.</p>
+  <input id="key" placeholder="AIza..." type="password">
+  <button onclick="saveKey()">حفظ المفتاح</button>
+</div>
+
+<div class="box">
+  <b>🧬 ذاكرة الشركة</b> <span id="msave" class="tag"></span>
+  <input id="m1" placeholder="المشروع / نوع التجارة" style="margin-top:8px">
+  <input id="m2" placeholder="الميزانية المتاحة (دج)">
+  <input id="m3" placeholder="المنتجات الحالية أو المهتم بها">
+  <input id="m4" placeholder="المدينة وطريقة التوصيل">
+  <textarea id="m5" placeholder="ملاحظات (خبرتك، أهدافك، قيودك...)" style="min-height:55px"></textarea>
+</div>
+
+<div class="box">
+  <b>🧠 المدير الذكي</b>
+  <textarea id="cmd" placeholder="مثال: ابحث لي عن منتج مربح بميزانية 10000 دج" style="margin-top:8px"></textarea>
+  <button id="go" onclick="run(document.getElementById('cmd').value)">إرسال الأمر</button>
+  <button id="scan" class="alt" onclick="run('')">🔎 فتّش لي عن فرص بوحدك</button>
+</div>
+
+<div id="out"></div>
+
+<div class="box"><b>🗂️ التقارير السابقة</b><div id="hist"></div></div>
+
+<script>
+var MODEL="gemini-2.5-flash";
+var DEPTS=[
+ ["🔍","دراسة السوق","ابحث في النت الآن عن المنتجات الرايجة والمطلوبة في الجزائر، المنافسين، الأسعار الحالية والفرص. اذكر منتجات محددة وأسعارها التقريبية.",1],
+ ["📣","التسويق","اعتمادا على دراسة السوق، اقترح استراتيجية تسويق مجانية أو رخيصة وأفكار إعلانات ومحتوى لفيسبوك وإنستغرام وتيك توك، وابحث عما يخدم حالياً.",1],
+ ["💰","المبيعات","حدد العميل المستهدف وطريقة البيع (الدفع عند الاستلام...) والتسعير مقارنة بأسعار السوق الحالية.",1],
+ ["📦","العمليات","ابحث عن موردين وطرق تموين وتوصيل واقعية في الجزائر (محلي أو استيراد) مع التكاليف التقريبية.",1],
+ ["🧮","المالية والمحاسبة","احسب رأس المال والمصاريف وسعر التكلفة وهامش الربح ونقطة التعادل والمخاطر بالدينار، اعتماداً على الأرقام السابقة.",0],
+ ["⚙️","التكنولوجيا والأتمتة","اقترح أدوات مجانية وأتمتة تناسب شخصاً يخدم من هاتف أندرويد فقط (متجر، واتساب، جداول).",0]
+];
+var SYS="أنت موظف ذكي في شركة تجارة إلكترونية جزائرية. أجب بالعربية البسيطة (لمسة دارجة جزائرية مقبولة)، بإيجاز ونقاط واضحة. العملة دج والميزانية محدودة. اعتمد على نتائج البحث الحقيقية، ولا تختلق أرقاماً: إن لم تجد معلومة قل ذلك. ميّز بين الأرقام المؤكدة والتقديرات.";
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#+\s*/gm,"").replace(/^\*\s/gm,"• ").replace(/\n/g,"<br>")}
+function load(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function getKey(){try{return localStorage.getItem("sc_key")||""}catch(e){return""}}
+function saveKey(){var k=document.getElementById("key").value.trim();if(k.length<20){alert("المفتاح غير صحيح");return}try{localStorage.setItem("sc_key",k)}catch(e){}document.getElementById("keybox").style.display="none"}
+if(getKey())document.getElementById("keybox").style.display="none";
+
+var MF=["المشروع","الميزانية","المنتجات","المدينة والتوصيل","ملاحظات"];
+function memText(){
+  var o="";
+  try{var m=JSON.parse(localStorage.getItem("sc_mem")||"{}");for(var i=0;i<5;i++){if(m["m"+(i+1)])o+=MF[i]+": "+m["m"+(i+1)]+"\n"}}catch(e){}
+  var ap=load("sc_appr");if(ap.length)o+="قرارات وافق عليها صاحب الشركة سابقاً: "+ap.join(" | ")+"\n";
+  return o?"\n\nذاكرة الشركة (معلومات ثابتة، التزم بها ولا تسأل عنها):\n"+o:"";
+}
+var mt=null;
+function msaveNow(){var m={};for(var i=1;i<=5;i++)m["m"+i]=document.getElementById("m"+i).value.trim();try{localStorage.setItem("sc_mem",JSON.stringify(m))}catch(e){}var e=document.getElementById("msave");e.textContent="✔ تم الحفظ";setTimeout(function(){e.textContent=""},1500)}
+(function(){var m={};try{m=JSON.parse(localStorage.getItem("sc_mem")||"{}")}catch(e){}
+ for(var i=1;i<=5;i++){(function(k){var e=document.getElementById("m"+k);e.value=m["m"+k]||"";e.oninput=function(){clearTimeout(mt);mt=setTimeout(msaveNow,600)}})(i)}})();
+
+async function pickModels(key){
+  try{var c=JSON.parse(localStorage.getItem("sc_models")||"null");if(c&&c.length)return c}catch(e){}
+  var out=[];
+  try{
+    var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":key}});
+    var j=await r.json();
+    var ms=(j.models||[]).filter(function(m){return(m.supportedGenerationMethods||[]).indexOf("generateContent")>-1&&/\/gemini-[\d.]+-flash$/.test(m.name)});
+    function v(m){return parseFloat(m.name.match(/gemini-([\d.]+)/)[1])}
+    ms.sort(function(a,b){return v(b)-v(a)});
+    out=ms.slice(0,3).map(function(m){return m.name.replace("models/","")});
+  }catch(e){}
+  if(!out.length)out=["gemini-3.8-flash","gemini-flash-latest"];
+  try{localStorage.setItem("sc_models",JSON.stringify(out))}catch(e){}
+  return out;
+}
+async function ask(prompt,useSearch){
+  var key=getKey();
+  if(!key){document.getElementById("keybox").style.display="block";return{t:"⚠️ أدخل مفتاح Gemini أولاً (فوق).",s:[]}}
+  var body={systemInstruction:{parts:[{text:SYS+memText()}]},contents:[{parts:[{text:prompt}]}]};
+  if(useSearch&&!window.NOSEARCH)body.tools=[{google_search:{}}];
+  var last="لا يوجد رد من الخادم";var MODELS=await pickModels(key);
+  for(var m=0;m<MODELS.length;m++){
+    for(var i=0;i<2;i++){
+      try{
+        var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODELS[m]+":generateContent",
+          {method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
+        var j=await r.json();
+        if(j.error){
+          last=MODELS[m]+" → "+r.status+": "+(j.error.message||"").slice(0,120);if(r.status==404)try{localStorage.removeItem("sc_models")}catch(e){}
+          if(/API key|API_KEY|permission|PERMISSION/i.test(last)&&r.status!=429)return{t:"⚠️ مشكلة في المفتاح → "+last,s:[]};
+          if(r.status==429){if(body.tools){delete body.tools;window.NOSEARCH=true;continue}await sleep(20000);continue}
+          if(r.status==503){await sleep(6000);continue}
+          if(r.status==400&&body.tools){delete body.tools;continue}
+          break;
+        }
+        var c=j.candidates&&j.candidates[0];
+        var t=c&&c.content&&c.content.parts?c.content.parts.map(function(p){return p.text||""}).join(""):"";
+        var s=[];var g=c&&c.groundingMetadata&&c.groundingMetadata.groundingChunks;
+        if(g)g.forEach(function(x){if(x.web&&x.web.uri&&/^https:\/\//.test(x.web.uri)&&s.length<5)s.push({u:x.web.uri,n:x.web.title||x.web.uri})});
+        if(t)return{t:(window.NOSEARCH&&useSearch?"ℹ️ (بدون بحث مباشر في النت: غير متاح في الحساب المجاني)\n":"")+t,s:s};
+        last="رد فارغ";break;
+      }catch(e){last="خطأ شبكة: "+(e&&e.message||e);await sleep(3000)}
+    }
+  }
+  return{t:"⚠️ تعذر الاتصال. السبب: "+last,s:[]};
+}
+function srcHtml(s){if(!s||!s.length)return"";return"<div class='src'>🔗 المصادر:"+s.map(function(x){return"<a href='"+esc(x.u)+"' target='_blank' rel='noopener'>"+esc(x.n)+"</a>"}).join("")+"</div>"}
+
+async function run(c){
+  c=(c||"").trim();var auto=!c;
+  if(auto)c="فتّش في النت عن أفضل فرص المنتجات للتجارة الإلكترونية في الجزائر حالياً المناسبة لميزانيتي ومعلوماتي في الذاكرة، واقترح الأفضل.";
+  document.getElementById("go").disabled=true;document.getElementById("scan").disabled=true;
+  var out=document.getElementById("out");
+  out.innerHTML='<div class="box"><b>📋 توزيع المهمة</b><div style="color:#aaa;font-size:13px;margin-top:6px">'+(auto?"🔎 بحث تلقائي عن فرص":esc(c))+'</div><div id="deps"></div><div id="fin"></div></div>';
+  var deps=document.getElementById("deps"),ctx="",results=[];
+  for(var i=0;i<DEPTS.length;i++){
+    var d=DEPTS[i],div=document.createElement("div");div.className="dept";
+    div.innerHTML="<h3>"+d[0]+" "+d[1]+"</h3><div class='wait'>"+(d[3]?"🌐 يبحث في النت...":"جاري التحليل...")+"</div>";deps.appendChild(div);
+    var p="أمر المدير: "+c+"\n\nمهمتك كقسم «"+d[1]+"»: "+d[2]+(ctx?"\n\nنتائج الأقسام السابقة:\n"+ctx:"");
+    var r=await ask(p,d[3]);
+    div.lastChild.className="";div.lastChild.innerHTML=fmt(r.t)+srcHtml(r.s);
+    ctx+="["+d[1]+"]\n"+r.t+"\n\n";results.push({n:d[1],i:d[0],t:r.t,s:r.s});
+    await sleep(2500);
+  }
+  var fin=document.getElementById("fin"),f=document.createElement("div");f.className="dept";f.style.borderRightColor="#fff";
+  f.innerHTML="<h3>🧠 تقرير المدير الذكي</h3><div class='wait'>جاري جمع النتائج...</div>";fin.appendChild(f);
+  var fp="أنت المدير الذكي. أمر صاحب الشركة: "+c+"\n\nنتائج الأقسام:\n"+ctx+"\nاكتب تقريراً موحداً قصيراً: 1) الخلاصة 2) التوصية الرئيسية 3) خطة عمل من 5 خطوات. ثم اكتب سطراً منفرداً بالضبط: [[قرارات]] وتحته قائمة (كل سطر يبدأ بـ - ) بالقرارات التي فيها مصاريف أو مخاطرة وتحتاج موافقة صاحب الشركة مع المبلغ التقريبي. لا تنفذ شيئاً، فقط اقترح.";
+  var rep=(await ask(fp,0)).t;
+  var parts=rep.split("[[قرارات]]"),body=parts[0],decs=[];
+  if(parts[1])parts[1].split("\n").forEach(function(l){l=l.trim();if(/^[-•*]/.test(l))decs.push({t:l.replace(/^[-•*]\s*/,""),s:""})});
+  f.lastChild.className="";f.lastChild.innerHTML=fmt(body);
+  var rec={id:Date.now(),cmd:auto?"🔎 بحث تلقائي عن فرص":c,body:body,res:results,decs:decs};
+  if(decs.length){
+    var dv=document.createElement("div");dv.className="dept";dv.style.borderRightColor="#e0b050";
+    dv.innerHTML="<h3>⚠️ قرارات تحتاج موافقتك</h3><div style='color:#888;font-size:12px'>لن ينفذ التطبيق أي شيء دون ضغطك.</div>";
+    decs.forEach(function(d){
+      var r=document.createElement("div");r.className="dec";
+      r.innerHTML="<span>"+esc(d.t)+"</span><button>موافق</button><button class='no'>رفض</button>";
+      var bs=r.getElementsByTagName("button");
+      function set(s){d.s=s;r.innerHTML="<span>"+esc(d.t)+"</span><b class='"+(s=="ok"?"ok":"rej")+"'>"+(s=="ok"?"✔ تمت الموافقة":"✖ مرفوض")+"</b>";
+        if(s=="ok"){var ap=load("sc_appr");ap.unshift(d.t);save("sc_appr",ap.slice(0,8))}hsave(rec)}
+      bs[0].onclick=function(){set("ok")};bs[1].onclick=function(){set("rej")};dv.appendChild(r);
+    });fin.appendChild(dv);
+  }
+  hsave(rec);
+  document.getElementById("go").disabled=false;document.getElementById("scan").disabled=false;
+}
+function hsave(rec){var h=load("sc_hist").filter(function(x){return x.id!==rec.id});h.unshift(rec);save("sc_hist",h.slice(0,10));drawHist()}
+function drawHist(){
+  var h=load("sc_hist"),el=document.getElementById("hist");
+  if(!h.length){el.innerHTML="<div class='hist'>لا توجد تقارير بعد</div>";return}
+  el.innerHTML="";
+  h.forEach(function(x){
+    var d=document.createElement("div");d.className="hist";
+    d.textContent="📄 "+x.cmd.slice(0,60)+" • "+new Date(x.id).toLocaleDateString("ar-DZ");
+    d.onclick=function(){
+      var html='<div class="box"><b>📄 '+esc(x.cmd)+'</b>';
+      x.res.forEach(function(r){html+='<div class="dept"><h3>'+r.i+' '+r.n+'</h3>'+fmt(r.t)+srcHtml(r.s)+'</div>'});
+      html+='<div class="dept" style="border-right-color:#fff"><h3>🧠 تقرير المدير</h3>'+fmt(x.body)+'</div>';
+      x.decs.forEach(function(q){html+='<div class="dec"><span>'+esc(q.t)+'</span><b class="'+(q.s=="ok"?"ok":q.s=="rej"?"rej":"")+'">'+(q.s=="ok"?"✔ موافق":q.s=="rej"?"✖ مرفوض":"⏳ معلّق")+'</b></div>'});
+      document.getElementById("out").innerHTML=html+'</div>';window.scrollTo(0,0);
+    };el.appendChild(d);
+  });
+}
+drawHist();
+</script>
+</body>
+</html>
