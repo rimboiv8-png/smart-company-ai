@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SMART COMPANY AI</title>
+  <title>الشركة الذكية — مساحة العمل الخاصة</title>
   <style>
     * {
       box-sizing: border-box;
@@ -22,7 +22,7 @@
 
     .container {
       width: 100%;
-      max-width: 720px;
+      max-width: 780px;
       background: #15181e;
       border: 1px solid #262b34;
       border-radius: 16px;
@@ -30,17 +30,25 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
     h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      letter-spacing: 0.4px;
+      margin: 0 0 4px;
+      font-size: 23px;
       color: #ffffff;
     }
 
     .subtitle {
-      margin: 0 0 22px;
+      margin: 0;
       color: #9ca3af;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .card {
@@ -60,6 +68,7 @@
     }
 
     input[type="password"],
+    input[type="text"],
     select,
     textarea {
       width: 100%;
@@ -73,15 +82,16 @@
     }
 
     input[type="password"]:focus,
+    input[type="text"]:focus,
     select:focus,
     textarea:focus {
       border-color: #9ca3af;
     }
 
     textarea {
-      min-height: 120px;
+      min-height: 125px;
       resize: vertical;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .btn-row {
@@ -91,10 +101,17 @@
       margin-top: 12px;
     }
 
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     button {
       border: none;
       border-radius: 10px;
-      padding: 11px 18px;
+      padding: 10px 16px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
@@ -121,10 +138,19 @@
       border: 1px solid #38404f;
     }
 
+    .btn-preset {
+      background: #13171d;
+      color: #d1d5db;
+      border: 1px solid #2e3542;
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
     .status {
       margin-top: 10px;
       font-size: 13px;
       color: #9ca3af;
+      line-height: 1.55;
     }
 
     .result-box {
@@ -132,78 +158,275 @@
       border: 1px solid #2b313c;
       border-radius: 10px;
       padding: 14px;
-      min-height: 110px;
+      min-height: 120px;
       white-space: pre-wrap;
-      line-height: 1.7;
+      line-height: 1.75;
       font-size: 14px;
       color: #f3f4f6;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: #101318;
+      border: 1px solid #282f3c;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .history-meta {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+
+    .history-prompt {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f9fafb;
+      margin-bottom: 6px;
+    }
+
+    .history-preview {
+      font-size: 13px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .lock-box {
+      max-width: 440px;
+      margin: 40px auto;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>SMART COMPANY AI</h1>
-    <p class="subtitle">منصة إدارة وتحليل ذكية — المفتاح محفوظ محلياً على جهازك فقط</p>
+  <!-- شاشة القفل الخاصة -->
+  <div class="container lock-box" id="lockScreen">
+    <h1>الشركة الذكية</h1>
+    <p class="subtitle">مساحة عمل شخصية — أدخل الرمز السري لفتح المنصة</p>
 
-    <div class="card">
-      <label for="apiKeyInput">مفتاح Gemini API (يُحفظ في localStorage فقط)</label>
+    <div class="card" style="margin-top: 18px; margin-bottom: 0;">
+      <label for="pinInput">الرمز السري للدخول</label>
       <input
         type="password"
-        id="apiKeyInput"
-        placeholder="الصق مفتاح Gemini هنا..."
+        id="pinInput"
+        placeholder="أدخل الرمز السري (الافتراضي: 2026)"
         autocomplete="off"
       />
       <div class="btn-row">
-        <button type="button" class="btn-primary" id="saveKeyBtn">حفظ المفتاح على الجهاز</button>
+        <button type="button" class="btn-primary" id="unlockBtn">دخول إلى المنصة</button>
+      </div>
+      <div class="status" id="lockStatus">البيانات والمفاتيح تُحفظ محلياً على متصفحك فقط.</div>
+    </div>
+  </div>
+
+  <!-- المنصة الكاملة بعد فتح القفل -->
+  <div class="container hidden" id="appScreen">
+    <div class="top-bar">
+      <div>
+        <h1>الشركة الذكية</h1>
+        <p class="subtitle">منصة تحليل وإدارة أعمال شخصية — محفوظة محلياً على جهازك</p>
+      </div>
+      <button type="button" class="btn-secondary" id="lockAppBtn">قفل المنصة</button>
+    </div>
+
+    <!-- إعدادات المفتاح والرمز السري -->
+    <div class="card">
+      <label for="apiKeyInput">مفتاح الربط الخاص بك (يُحفظ محلياً في المتصفح فقط)</label>
+      <input
+        type="password"
+        id="apiKeyInput"
+        placeholder="الصق مفتاح الربط هنا..."
+        autocomplete="off"
+      />
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="saveKeyBtn">حفظ المفتاح</button>
+        <button type="button" class="btn-secondary" id="toggleKeyBtn">إظهار / إخفاء</button>
         <button type="button" class="btn-secondary" id="clearKeyBtn">مسح المفتاح</button>
+        <button type="button" class="btn-secondary" id="fetchModelsBtn">فحص النماذج المتاحة</button>
       </div>
       <div class="status" id="keyStatus">جاري التحقق من حالة المفتاح...</div>
+
+      <label for="newPinInput" style="margin-top: 16px;">تغيير الرمز السري الخاص بالدخول</label>
+      <input
+        type="text"
+        id="newPinInput"
+        placeholder="اكتب رمزاً سرياً جديداً (مثلاً: 9090)..."
+        autocomplete="off"
+      />
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="savePinBtn">حفظ الرمز السري الجديد</button>
+      </div>
+      <div class="status" id="pinStatus">الرمز السري الحالي فعال على هذا المتصفح.</div>
     </div>
 
+    <!-- اختيار النموذج وكتابة المهمة -->
     <div class="card">
-      <label for="modelSelect">النموذج</label>
+      <label for="modelSelect">اختيار النموذج التشغيلي</label>
       <select id="modelSelect">
-        <option value="gemini-3.8-flash">gemini-3.8-flash (الافتراضي)</option>
-        <option value="gemini-3.8-flash-lite">gemini-3.8-flash-lite</option>
-        <option value="gemini-3.8-pro">gemini-3.8-pro</option>
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+        <option value="custom">نموذج مخصص (اكتبه يدوياً)</option>
       </select>
 
-      <label for="promptInput" style="margin-top: 14px;">اطلب تحليلاً أو مهمة أعمال</label>
+      <input
+        type="text"
+        id="customModelInput"
+        placeholder="اكتب اسم النموذج يدوياً، مثال: gemini-2.5-flash"
+        style="margin-top: 10px; display: none;"
+      />
+
+      <label for="promptInput" style="margin-top: 16px;">قوالب سريعة ومهمة العمل</label>
+      <div class="presets-row">
+        <button type="button" class="btn-preset" data-preset="ضع لي خطة عمل عملية ومنظمة لهذا الشهر مع أهداف واضحة وخطوات أسبوعية.">خطة شهرية</button>
+        <button type="button" class="btn-preset" data-preset="اقترح خطة تسويق منخفضة التكلفة وفعالة لزيادة المبيعات واستقطاب العملاء الجدد.">خطة تسويق</button>
+        <button type="button" class="btn-preset" data-preset="ساعدني في تحليل التكاليف والأرباح وهوامش الربح واقتراح طرق لتحسين العائد.">تحليل الأرباح</button>
+        <button type="button" class="btn-preset" data-preset="اكتب رسالة رسمية واضحة ومهذبة باللغة العربية الفصحى لعميل أو شريك عمل.">رسالة رسمية</button>
+      </div>
+
       <textarea
         id="promptInput"
-        placeholder="مثال: اقترح خطة عمل سريعة لزيادة المبيعات هذا الشهر..."
+        placeholder="اكتب طلبك أو مهمة العمل هنا بالعربية..."
       ></textarea>
+
       <div class="btn-row">
         <button type="button" class="btn-primary" id="analyzeBtn">تحليل فوري</button>
+        <button type="button" class="btn-secondary" id="copyResultBtn">نسخ النتيجة</button>
       </div>
     </div>
 
+    <!-- النتيجة -->
     <div class="card">
-      <label>النتيجة</label>
+      <label>نتيجة التحليل</label>
       <div class="result-box" id="resultBox">ستظهر نتيجة التحليل هنا...</div>
+    </div>
+
+    <!-- السجل المحلي -->
+    <div class="card">
+      <div class="top-bar" style="margin-bottom: 10px;">
+        <label style="margin: 0;">سجل آخر التحليلات المحفوظة على جهازك</label>
+        <button type="button" class="btn-secondary" id="clearHistoryBtn" style="padding: 7px 12px; font-size: 12px;">مسح السجل</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="status" style="margin: 0;">لا توجد تحليلات محفوظة بعد.</div>
+      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "SMART_COMPANY_GEMINI_API_KEY";
-    const MODEL_STORAGE_KEY = "SMART_COMPANY_GEMINI_MODEL";
+    const KEY_STORAGE = "SMART_COMPANY_PERSONAL_KEY";
+    const PIN_STORAGE = "SMART_COMPANY_PERSONAL_PIN";
+    const MODEL_STORAGE = "SMART_COMPANY_PERSONAL_MODEL";
+    const CUSTOM_MODEL_STORAGE = "SMART_COMPANY_PERSONAL_CUSTOM_MODEL";
+    const HISTORY_STORAGE = "SMART_COMPANY_PERSONAL_HISTORY";
+    const DEFAULT_PIN = "2026";
     const MAX_RETRIES = 2;
+
+    const lockScreen = document.getElementById("lockScreen");
+    const appScreen = document.getElementById("appScreen");
+    const pinInput = document.getElementById("pinInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const lockStatus = document.getElementById("lockStatus");
+    const lockAppBtn = document.getElementById("lockAppBtn");
 
     const apiKeyInput = document.getElementById("apiKeyInput");
     const saveKeyBtn = document.getElementById("saveKeyBtn");
+    const toggleKeyBtn = document.getElementById("toggleKeyBtn");
     const clearKeyBtn = document.getElementById("clearKeyBtn");
+    const fetchModelsBtn = document.getElementById("fetchModelsBtn");
     const keyStatus = document.getElementById("keyStatus");
+
+    const newPinInput = document.getElementById("newPinInput");
+    const savePinBtn = document.getElementById("savePinBtn");
+    const pinStatus = document.getElementById("pinStatus");
+
     const modelSelect = document.getElementById("modelSelect");
+    const customModelInput = document.getElementById("customModelInput");
     const promptInput = document.getElementById("promptInput");
     const analyzeBtn = document.getElementById("analyzeBtn");
+    const copyResultBtn = document.getElementById("copyResultBtn");
     const resultBox = document.getElementById("resultBox");
+
+    const historyList = document.getElementById("historyList");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
 
     function sleep(ms) {
       return new Promise((resolve) => setTimeout(resolve, ms));
     }
 
-    function refreshKeyStatus() {
-      const savedKey = localStorage.getItem(STORAGE_KEY);
+    function getCurrentPin() {
+      return localStorage.getItem(PIN_STORAGE) || DEFAULT_PIN;
+    }
+
+    function unlockPlatform() {
+      lockScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
+      refreshSavedState();
+      renderHistory();
+    }
+
+    function lockPlatform() {
+      appScreen.classList.add("hidden");
+      lockScreen.classList.remove("hidden");
+      pinInput.value = "";
+      lockStatus.textContent = "تم قفل المنصة. أدخل الرمز السري للمتابعة.";
+    }
+
+    unlockBtn.addEventListener("click", () => {
+      const entered = pinInput.value.trim();
+      if (!entered) {
+        lockStatus.textContent = "يرجى إدخال الرمز السري أولاً.";
+        return;
+      }
+      if (entered === getCurrentPin()) {
+        unlockPlatform();
+      } else {
+        lockStatus.textContent = "الرمز السري غير صحيح، حاول مرة أخرى.";
+      }
+    });
+
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        unlockBtn.click();
+      }
+    });
+
+    lockAppBtn.addEventListener("click", lockPlatform);
+
+    savePinBtn.addEventListener("click", () => {
+      const updatedPin = newPinInput.value.trim();
+      if (updatedPin.length < 4) {
+        pinStatus.textContent = "يرجى إدخال رمز سري يتكون من 4 أحرف أو أرقام على الأقل.";
+        return;
+      }
+      localStorage.setItem(PIN_STORAGE, updatedPin);
+      newPinInput.value = "";
+      pinStatus.textContent = "تم تحديث الرمز السري بنجاح وسيُستخدم عند القفل القادم.";
+    });
+
+    function toggleCustomModelInput() {
+      customModelInput.style.display = modelSelect.value === "custom" ? "block" : "none";
+    }
+
+    function getActiveModel() {
+      if (modelSelect.value === "custom") {
+        return customModelInput.value.trim() || "gemini-2.5-flash";
+      }
+      return modelSelect.value;
+    }
+
+    function refreshSavedState() {
+      const savedKey = localStorage.getItem(KEY_STORAGE);
       if (savedKey && savedKey.trim()) {
         apiKeyInput.value = savedKey;
         keyStatus.textContent = "المفتاح محفوظ محلياً على هذا المتصفح فقط.";
@@ -212,34 +435,118 @@
         keyStatus.textContent = "لا يوجد مفتاح محفوظ حالياً على هذا المتصفح.";
       }
 
-      const savedModel = localStorage.getItem(MODEL_STORAGE_KEY);
+      const savedCustom = localStorage.getItem(CUSTOM_MODEL_STORAGE);
+      if (savedCustom) {
+        customModelInput.value = savedCustom;
+      }
+
+      const savedModel = localStorage.getItem(MODEL_STORAGE);
       if (savedModel && [...modelSelect.options].some((o) => o.value === savedModel)) {
         modelSelect.value = savedModel;
       }
+      toggleCustomModelInput();
     }
 
     modelSelect.addEventListener("change", () => {
-      localStorage.setItem(MODEL_STORAGE_KEY, modelSelect.value);
+      localStorage.setItem(MODEL_STORAGE, modelSelect.value);
+      toggleCustomModelInput();
+    });
+
+    customModelInput.addEventListener("input", () => {
+      localStorage.setItem(CUSTOM_MODEL_STORAGE, customModelInput.value.trim());
+    });
+
+    toggleKeyBtn.addEventListener("click", () => {
+      apiKeyInput.type = apiKeyInput.type === "password" ? "text" : "password";
     });
 
     saveKeyBtn.addEventListener("click", () => {
       const key = apiKeyInput.value.trim();
       if (!key) {
-        keyStatus.textContent = "يرجى لصق مفتاح Gemini API أولاً.";
+        keyStatus.textContent = "يرجى لصق مفتاح الربط أولاً قبل الحفظ.";
         return;
       }
-      localStorage.setItem(STORAGE_KEY, key);
-      refreshKeyStatus();
+      localStorage.setItem(KEY_STORAGE, key);
+      refreshSavedState();
+      keyStatus.textContent = "تم حفظ المفتاح محلياً على هذا المتصفح بنجاح.";
     });
 
     clearKeyBtn.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      refreshKeyStatus();
+      localStorage.removeItem(KEY_STORAGE);
+      refreshSavedState();
       resultBox.textContent = "تم مسح المفتاح من هذا المتصفح.";
     });
 
-    async function requestGemini(apiKey, modelName, prompt) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    document.querySelectorAll(".btn-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        promptInput.value = btn.getAttribute("data-preset") || "";
+        promptInput.focus();
+      });
+    });
+
+    fetchModelsBtn.addEventListener("click", async () => {
+      const apiKey = (localStorage.getItem(KEY_STORAGE) || apiKeyInput.value).trim();
+      if (!apiKey) {
+        keyStatus.textContent = "أدخل المفتاح واحفظه أولاً لفحص النماذج المتاحة.";
+        return;
+      }
+
+      fetchModelsBtn.disabled = true;
+      keyStatus.textContent = "جاري فحص النماذج المتاحة لمفتاحك...";
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
+        );
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `رمز الخطأ ${res.status}`);
+        }
+
+        const supported = (data.models || [])
+          .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
+          .map((m) => m.name.replace(/^models\//, ""));
+
+        if (supported.length > 0) {
+          const currentVal = modelSelect.value;
+          const keepCustom = currentVal === "custom";
+          modelSelect.innerHTML = "";
+
+          supported.forEach((name) => {
+            const opt = document.createElement("option");
+            opt.value = name;
+            opt.textContent = name;
+            modelSelect.appendChild(opt);
+          });
+
+          const customOpt = document.createElement("option");
+          customOpt.value = "custom";
+          customOpt.textContent = "نموذج مخصص (اكتبه يدوياً)";
+          modelSelect.appendChild(customOpt);
+
+          if (!keepCustom && supported.includes(currentVal)) {
+            modelSelect.value = currentVal;
+          } else if (supported.includes("gemini-2.5-flash")) {
+            modelSelect.value = "gemini-2.5-flash";
+          } else {
+            modelSelect.value = supported[0];
+          }
+
+          localStorage.setItem(MODEL_STORAGE, modelSelect.value);
+          toggleCustomModelInput();
+          keyStatus.textContent = `تم العثور على ${supported.length} نموذج متاح. النموذج الحالي: ${getActiveModel()}`;
+        } else {
+          keyStatus.textContent = "تم الاتصال ولكن لم يتم العثور على نماذج تدعم التوليد.";
+        }
+      } catch (err) {
+        keyStatus.textContent = `تعذر فحص النماذج: ${err.message}`;
+      } finally {
+        fetchModelsBtn.disabled = false;
+      }
+    });
+
+    async function requestModel(apiKey, modelName, prompt) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       const response = await fetch(endpoint, {
         method: "POST",
@@ -258,7 +565,7 @@
       const data = await response.json();
 
       if (!response.ok) {
-        const apiMessage = data?.error?.message || `HTTP ${response.status}`;
+        const apiMessage = data?.error?.message || `رمز الخطأ ${response.status}`;
         const error = new Error(apiMessage);
         error.status = response.status;
         throw error;
@@ -279,35 +586,91 @@
       );
     }
 
+    function saveHistoryItem(modelName, prompt, reply) {
+      const existing = JSON.parse(localStorage.getItem(HISTORY_STORAGE) || "[]");
+      const updated = [
+        {
+          time: new Date().toLocaleString("ar-DZ"),
+          model: modelName,
+          prompt,
+          reply
+        },
+        ...existing
+      ].slice(0, 8);
+      localStorage.setItem(HISTORY_STORAGE, JSON.stringify(updated));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const items = JSON.parse(localStorage.getItem(HISTORY_STORAGE) || "[]");
+      if (!items.length) {
+        historyList.innerHTML = '<div class="status" style="margin: 0;">لا توجد تحليلات محفوظة بعد.</div>';
+        return;
+      }
+
+      historyList.innerHTML = "";
+      items.forEach((entry) => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.innerHTML = `
+          <div class="history-meta">${entry.time} — النموذج: ${entry.model}</div>
+          <div class="history-prompt">${entry.prompt}</div>
+          <div class="history-preview">${entry.reply}</div>
+        `;
+        historyList.appendChild(div);
+      });
+    }
+
+    clearHistoryBtn.addEventListener("click", () => {
+      localStorage.removeItem(HISTORY_STORAGE);
+      renderHistory();
+    });
+
+    copyResultBtn.addEventListener("click", async () => {
+      const text = resultBox.textContent.trim();
+      if (!text || text === "ستظهر نتيجة التحليل هنا...") return;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyResultBtn.textContent = "تم النسخ";
+        setTimeout(() => {
+          copyResultBtn.textContent = "نسخ النتيجة";
+        }, 1500);
+      } catch {
+        resultBox.textContent = text;
+      }
+    });
+
     analyzeBtn.addEventListener("click", async () => {
-      const apiKey = (localStorage.getItem(STORAGE_KEY) || apiKeyInput.value).trim();
-      const prompt = promptInput.value.trim();
-      const selectedModel = modelSelect.value;
+      const apiKey = (localStorage.getItem(KEY_STORAGE) || apiKeyInput.value).trim();
+      const rawPrompt = promptInput.value.trim();
+      const primaryModel = getActiveModel();
 
       if (!apiKey) {
-        resultBox.textContent = "يرجى إدخال وحفظ مفتاح Gemini API أولاً.";
+        resultBox.textContent = "يرجى إدخال وحفظ مفتاح الربط أولاً.";
         return;
       }
 
-      if (!prompt) {
-        resultBox.textContent = "يرجى كتابة طلب أو مهمة أعمال قبل الضغط على تحليل فوري.";
+      if (!rawPrompt) {
+        resultBox.textContent = "يرجى كتابة مهمة العمل أو اختيار قالب جاهز قبل الضغط على تحليل فوري.";
         return;
       }
 
+      const finalPrompt = `أجب باللغة العربية الفصحى الواضحة والمنظمة:\n\n${rawPrompt}`;
       analyzeBtn.disabled = true;
 
       try {
         let replyText = "";
         let lastError = null;
+        let usedModel = primaryModel;
 
         for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
           resultBox.textContent =
             attempt === 1
-              ? `جاري التحليل (${selectedModel})...`
-              : `النموذج مضغوط، إعادة المحاولة (${attempt}/${MAX_RETRIES})...`;
+              ? `جاري التحليل باستخدام النموذج (${primaryModel})...`
+              : `الخادم مضغوط مؤقتاً، جاري إعادة المحاولة (${attempt}/${MAX_RETRIES})...`;
 
           try {
-            replyText = await requestGemini(apiKey, selectedModel, prompt);
+            replyText = await requestModel(apiKey, primaryModel, finalPrompt);
             lastError = null;
             break;
           } catch (err) {
@@ -320,22 +683,23 @@
           }
         }
 
-        if (lastError && isHighDemandError(lastError) && selectedModel !== "gemini-3.8-flash-lite") {
-          resultBox.textContent = "الضغط مستمر، جاري تجربة نموذج أخف (gemini-3.8-flash-lite)...";
-          replyText = await requestGemini(apiKey, "gemini-3.8-flash-lite", prompt);
+        if (lastError && isHighDemandError(lastError) && primaryModel !== "gemini-2.5-flash-lite") {
+          usedModel = "gemini-2.5-flash-lite";
+          resultBox.textContent = "الضغط مستمر على النموذج الحالي، جاري التحويل إلى نموذج بديل سريع...";
+          replyText = await requestModel(apiKey, usedModel, finalPrompt);
         } else if (lastError) {
           throw lastError;
         }
 
-        resultBox.textContent = replyText || "تم استلام الاستجابة ولكن لم يظهر نص.";
+        const cleanReply = replyText || "تم استلام الاستجابة ولكن لم يظهر نص.";
+        resultBox.textContent = cleanReply;
+        saveHistoryItem(usedModel, rawPrompt, cleanReply);
       } catch (error) {
-        resultBox.textContent = `خطأ من الخدمة: ${error.message}`;
+        resultBox.textContent = `تعذر إتمام التحليل: ${error.message}`;
       } finally {
         analyzeBtn.disabled = false;
       }
     });
-
-    refreshKeyStatus();
   </script>
 </body>
 </html>
