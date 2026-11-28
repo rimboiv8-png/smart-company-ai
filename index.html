@@ -1,705 +1,177 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الشركة الذكية — مساحة العمل الخاصة</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #0d0f12;
-      color: #f3f4f6;
-      display: flex;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 780px;
-      background: #15181e;
-      border: 1px solid #262b34;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      margin: 0 0 4px;
-      font-size: 23px;
-      color: #ffffff;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: #9ca3af;
-      font-size: 13px;
-    }
-
-    .card {
-      background: #1c2028;
-      border: 1px solid #2b313c;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #e5e7eb;
-    }
-
-    input[type="password"],
-    input[type="text"],
-    select,
-    textarea {
-      width: 100%;
-      background: #101318;
-      color: #f9fafb;
-      border: 1px solid #323946;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input[type="password"]:focus,
-    input[type="text"]:focus,
-    select:focus,
-    textarea:focus {
-      border-color: #9ca3af;
-    }
-
-    textarea {
-      min-height: 125px;
-      resize: vertical;
-      line-height: 1.65;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .presets-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.1s ease;
-    }
-
-    button:active {
-      transform: scale(0.99);
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: #e5e7eb;
-      color: #111827;
-    }
-
-    .btn-secondary {
-      background: #262b35;
-      color: #e5e7eb;
-      border: 1px solid #38404f;
-    }
-
-    .btn-preset {
-      background: #13171d;
-      color: #d1d5db;
-      border: 1px solid #2e3542;
-      padding: 7px 12px;
-      font-size: 12px;
-    }
-
-    .status {
-      margin-top: 10px;
-      font-size: 13px;
-      color: #9ca3af;
-      line-height: 1.55;
-    }
-
-    .result-box {
-      background: #101318;
-      border: 1px solid #2b313c;
-      border-radius: 10px;
-      padding: 14px;
-      min-height: 120px;
-      white-space: pre-wrap;
-      line-height: 1.75;
-      font-size: 14px;
-      color: #f3f4f6;
-    }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .history-item {
-      background: #101318;
-      border: 1px solid #282f3c;
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .history-meta {
-      font-size: 12px;
-      color: #9ca3af;
-      margin-bottom: 6px;
-    }
-
-    .history-prompt {
-      font-size: 13px;
-      font-weight: 600;
-      color: #f9fafb;
-      margin-bottom: 6px;
-    }
-
-    .history-preview {
-      font-size: 13px;
-      color: #cbd5e1;
-      white-space: pre-wrap;
-      line-height: 1.55;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .lock-box {
-      max-width: 440px;
-      margin: 40px auto;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>SMART COMPANY AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#e6e6e6;font-family:Arial,sans-serif;min-height:100vh;padding:16px;max-width:700px;margin:auto}
+h1{text-align:center;letter-spacing:3px;font-size:22px;background:linear-gradient(#fff,#8a8a8a);-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0 2px}
+.sub{text-align:center;color:#777;font-size:13px;margin-bottom:16px}
+.box{background:#0e0e0e;border:1px solid #3a3a3a;border-radius:14px;padding:14px;margin-bottom:14px}
+textarea,input{width:100%;background:#000;color:#fff;border:1px solid #666;border-radius:10px;padding:10px;font-size:14px;font-family:inherit;margin-bottom:8px}
+textarea{min-height:80px;font-size:15px}
+button{width:100%;margin-top:8px;padding:12px;background:linear-gradient(#e0e0e0,#8a8a8a);color:#000;font-weight:bold;border:none;border-radius:10px;font-size:16px}
+button:disabled{opacity:.5}
+.alt{background:#222;color:#e0e0e0;border:1px solid #777}
+.dept{border-right:3px solid #c0c0c0;padding:10px;margin-top:10px;background:#080808;border-radius:8px;font-size:14px;line-height:1.7}
+.dept h3{color:#d0d0d0;font-size:15px;margin-bottom:6px}
+.wait{color:#888}
+.src{font-size:12px;margin-top:6px}.src a{color:#9ab;display:block;word-break:break-all}
+.dec{display:flex;gap:8px;align-items:center;margin-top:8px;padding:8px;border:1px solid #555;border-radius:8px;font-size:14px}
+.dec span{flex:1}.dec button{width:auto;margin:0;padding:6px 12px;font-size:13px}
+.no{background:#444!important;color:#fff!important}
+.ok{color:#7fdc7f}.rej{color:#e07070}
+.hist{font-size:13px;color:#aaa;padding:8px;border-bottom:1px solid #222}
+.tag{font-size:11px;color:#7fdc7f}
+</style>
 </head>
 <body>
-  <!-- شاشة القفل الخاصة -->
-  <div class="container lock-box" id="lockScreen">
-    <h1>الشركة الذكية</h1>
-    <p class="subtitle">مساحة عمل شخصية — أدخل الرمز السري لفتح المنصة</p>
-
-    <div class="card" style="margin-top: 18px; margin-bottom: 0;">
-      <label for="pinInput">الرمز السري للدخول</label>
-      <input
-        type="password"
-        id="pinInput"
-        placeholder="أدخل الرمز السري (الافتراضي: 2026)"
-        autocomplete="off"
-      />
-      <div class="btn-row">
-        <button type="button" class="btn-primary" id="unlockBtn">دخول إلى المنصة</button>
-      </div>
-      <div class="status" id="lockStatus">البيانات والمفاتيح تُحفظ محلياً على متصفحك فقط.</div>
-    </div>
-  </div>
-
-  <!-- المنصة الكاملة بعد فتح القفل -->
-  <div class="container hidden" id="appScreen">
-    <div class="top-bar">
-      <div>
-        <h1>الشركة الذكية</h1>
-        <p class="subtitle">منصة تحليل وإدارة أعمال شخصية — محفوظة محلياً على جهازك</p>
-      </div>
-      <button type="button" class="btn-secondary" id="lockAppBtn">قفل المنصة</button>
-    </div>
-
-    <!-- إعدادات المفتاح والرمز السري -->
-    <div class="card">
-      <label for="apiKeyInput">مفتاح الربط الخاص بك (يُحفظ محلياً في المتصفح فقط)</label>
-      <input
-        type="password"
-        id="apiKeyInput"
-        placeholder="الصق مفتاح الربط هنا..."
-        autocomplete="off"
-      />
-      <div class="btn-row">
-        <button type="button" class="btn-primary" id="saveKeyBtn">حفظ المفتاح</button>
-        <button type="button" class="btn-secondary" id="toggleKeyBtn">إظهار / إخفاء</button>
-        <button type="button" class="btn-secondary" id="clearKeyBtn">مسح المفتاح</button>
-        <button type="button" class="btn-secondary" id="fetchModelsBtn">فحص النماذج المتاحة</button>
-      </div>
-      <div class="status" id="keyStatus">جاري التحقق من حالة المفتاح...</div>
-
-      <label for="newPinInput" style="margin-top: 16px;">تغيير الرمز السري الخاص بالدخول</label>
-      <input
-        type="text"
-        id="newPinInput"
-        placeholder="اكتب رمزاً سرياً جديداً (مثلاً: 9090)..."
-        autocomplete="off"
-      />
-      <div class="btn-row">
-        <button type="button" class="btn-secondary" id="savePinBtn">حفظ الرمز السري الجديد</button>
-      </div>
-      <div class="status" id="pinStatus">الرمز السري الحالي فعال على هذا المتصفح.</div>
-    </div>
-
-    <!-- اختيار النموذج وكتابة المهمة -->
-    <div class="card">
-      <label for="modelSelect">اختيار النموذج التشغيلي</label>
-      <select id="modelSelect">
-        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
-        <option value="gemini-3.8-flash">gemini-3.8-flash</option>
-        <option value="custom">نموذج مخصص (اكتبه يدوياً)</option>
-      </select>
-
-      <input
-        type="text"
-        id="customModelInput"
-        placeholder="اكتب اسم النموذج يدوياً، مثال: gemini-2.5-flash"
-        style="margin-top: 10px; display: none;"
-      />
-
-      <label for="promptInput" style="margin-top: 16px;">قوالب سريعة ومهمة العمل</label>
-      <div class="presets-row">
-        <button type="button" class="btn-preset" data-preset="ضع لي خطة عمل عملية ومنظمة لهذا الشهر مع أهداف واضحة وخطوات أسبوعية.">خطة شهرية</button>
-        <button type="button" class="btn-preset" data-preset="اقترح خطة تسويق منخفضة التكلفة وفعالة لزيادة المبيعات واستقطاب العملاء الجدد.">خطة تسويق</button>
-        <button type="button" class="btn-preset" data-preset="ساعدني في تحليل التكاليف والأرباح وهوامش الربح واقتراح طرق لتحسين العائد.">تحليل الأرباح</button>
-        <button type="button" class="btn-preset" data-preset="اكتب رسالة رسمية واضحة ومهذبة باللغة العربية الفصحى لعميل أو شريك عمل.">رسالة رسمية</button>
-      </div>
-
-      <textarea
-        id="promptInput"
-        placeholder="اكتب طلبك أو مهمة العمل هنا بالعربية..."
-      ></textarea>
-
-      <div class="btn-row">
-        <button type="button" class="btn-primary" id="analyzeBtn">تحليل فوري</button>
-        <button type="button" class="btn-secondary" id="copyResultBtn">نسخ النتيجة</button>
-      </div>
-    </div>
-
-    <!-- النتيجة -->
-    <div class="card">
-      <label>نتيجة التحليل</label>
-      <div class="result-box" id="resultBox">ستظهر نتيجة التحليل هنا...</div>
-    </div>
-
-    <!-- السجل المحلي -->
-    <div class="card">
-      <div class="top-bar" style="margin-bottom: 10px;">
-        <label style="margin: 0;">سجل آخر التحليلات المحفوظة على جهازك</label>
-        <button type="button" class="btn-secondary" id="clearHistoryBtn" style="padding: 7px 12px; font-size: 12px;">مسح السجل</button>
-      </div>
-      <div class="history-list" id="historyList">
-        <div class="status" style="margin: 0;">لا توجد تحليلات محفوظة بعد.</div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const KEY_STORAGE = "SMART_COMPANY_PERSONAL_KEY";
-    const PIN_STORAGE = "SMART_COMPANY_PERSONAL_PIN";
-    const MODEL_STORAGE = "SMART_COMPANY_PERSONAL_MODEL";
-    const CUSTOM_MODEL_STORAGE = "SMART_COMPANY_PERSONAL_CUSTOM_MODEL";
-    const HISTORY_STORAGE = "SMART_COMPANY_PERSONAL_HISTORY";
-    const DEFAULT_PIN = "2026";
-    const MAX_RETRIES = 2;
-
-    const lockScreen = document.getElementById("lockScreen");
-    const appScreen = document.getElementById("appScreen");
-    const pinInput = document.getElementById("pinInput");
-    const unlockBtn = document.getElementById("unlockBtn");
-    const lockStatus = document.getElementById("lockStatus");
-    const lockAppBtn = document.getElementById("lockAppBtn");
-
-    const apiKeyInput = document.getElementById("apiKeyInput");
-    const saveKeyBtn = document.getElementById("saveKeyBtn");
-    const toggleKeyBtn = document.getElementById("toggleKeyBtn");
-    const clearKeyBtn = document.getElementById("clearKeyBtn");
-    const fetchModelsBtn = document.getElementById("fetchModelsBtn");
-    const keyStatus = document.getElementById("keyStatus");
-
-    const newPinInput = document.getElementById("newPinInput");
-    const savePinBtn = document.getElementById("savePinBtn");
-    const pinStatus = document.getElementById("pinStatus");
-
-    const modelSelect = document.getElementById("modelSelect");
-    const customModelInput = document.getElementById("customModelInput");
-    const promptInput = document.getElementById("promptInput");
-    const analyzeBtn = document.getElementById("analyzeBtn");
-    const copyResultBtn = document.getElementById("copyResultBtn");
-    const resultBox = document.getElementById("resultBox");
-
-    const historyList = document.getElementById("historyList");
-    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
-
-    function sleep(ms) {
-      return new Promise((resolve) => setTimeout(resolve, ms));
-    }
-
-    function getCurrentPin() {
-      return localStorage.getItem(PIN_STORAGE) || DEFAULT_PIN;
-    }
-
-    function unlockPlatform() {
-      lockScreen.classList.add("hidden");
-      appScreen.classList.remove("hidden");
-      refreshSavedState();
-      renderHistory();
-    }
-
-    function lockPlatform() {
-      appScreen.classList.add("hidden");
-      lockScreen.classList.remove("hidden");
-      pinInput.value = "";
-      lockStatus.textContent = "تم قفل المنصة. أدخل الرمز السري للمتابعة.";
-    }
-
-    unlockBtn.addEventListener("click", () => {
-      const entered = pinInput.value.trim();
-      if (!entered) {
-        lockStatus.textContent = "يرجى إدخال الرمز السري أولاً.";
-        return;
-      }
-      if (entered === getCurrentPin()) {
-        unlockPlatform();
-      } else {
-        lockStatus.textContent = "الرمز السري غير صحيح، حاول مرة أخرى.";
-      }
-    });
-
-    pinInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        unlockBtn.click();
-      }
-    });
-
-    lockAppBtn.addEventListener("click", lockPlatform);
-
-    savePinBtn.addEventListener("click", () => {
-      const updatedPin = newPinInput.value.trim();
-      if (updatedPin.length < 4) {
-        pinStatus.textContent = "يرجى إدخال رمز سري يتكون من 4 أحرف أو أرقام على الأقل.";
-        return;
-      }
-      localStorage.setItem(PIN_STORAGE, updatedPin);
-      newPinInput.value = "";
-      pinStatus.textContent = "تم تحديث الرمز السري بنجاح وسيُستخدم عند القفل القادم.";
-    });
-
-    function toggleCustomModelInput() {
-      customModelInput.style.display = modelSelect.value === "custom" ? "block" : "none";
-    }
-
-    function getActiveModel() {
-      if (modelSelect.value === "custom") {
-        return customModelInput.value.trim() || "gemini-2.5-flash";
-      }
-      return modelSelect.value;
-    }
-
-    function refreshSavedState() {
-      const savedKey = localStorage.getItem(KEY_STORAGE);
-      if (savedKey && savedKey.trim()) {
-        apiKeyInput.value = savedKey;
-        keyStatus.textContent = "المفتاح محفوظ محلياً على هذا المتصفح فقط.";
-      } else {
-        apiKeyInput.value = "";
-        keyStatus.textContent = "لا يوجد مفتاح محفوظ حالياً على هذا المتصفح.";
-      }
-
-      const savedCustom = localStorage.getItem(CUSTOM_MODEL_STORAGE);
-      if (savedCustom) {
-        customModelInput.value = savedCustom;
-      }
-
-      const savedModel = localStorage.getItem(MODEL_STORAGE);
-      if (savedModel && [...modelSelect.options].some((o) => o.value === savedModel)) {
-        modelSelect.value = savedModel;
-      }
-      toggleCustomModelInput();
-    }
-
-    modelSelect.addEventListener("change", () => {
-      localStorage.setItem(MODEL_STORAGE, modelSelect.value);
-      toggleCustomModelInput();
-    });
-
-    customModelInput.addEventListener("input", () => {
-      localStorage.setItem(CUSTOM_MODEL_STORAGE, customModelInput.value.trim());
-    });
-
-    toggleKeyBtn.addEventListener("click", () => {
-      apiKeyInput.type = apiKeyInput.type === "password" ? "text" : "password";
-    });
-
-    saveKeyBtn.addEventListener("click", () => {
-      const key = apiKeyInput.value.trim();
-      if (!key) {
-        keyStatus.textContent = "يرجى لصق مفتاح الربط أولاً قبل الحفظ.";
-        return;
-      }
-      localStorage.setItem(KEY_STORAGE, key);
-      refreshSavedState();
-      keyStatus.textContent = "تم حفظ المفتاح محلياً على هذا المتصفح بنجاح.";
-    });
-
-    clearKeyBtn.addEventListener("click", () => {
-      localStorage.removeItem(KEY_STORAGE);
-      refreshSavedState();
-      resultBox.textContent = "تم مسح المفتاح من هذا المتصفح.";
-    });
-
-    document.querySelectorAll(".btn-preset").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        promptInput.value = btn.getAttribute("data-preset") || "";
-        promptInput.focus();
-      });
-    });
-
-    fetchModelsBtn.addEventListener("click", async () => {
-      const apiKey = (localStorage.getItem(KEY_STORAGE) || apiKeyInput.value).trim();
-      if (!apiKey) {
-        keyStatus.textContent = "أدخل المفتاح واحفظه أولاً لفحص النماذج المتاحة.";
-        return;
-      }
-
-      fetchModelsBtn.disabled = true;
-      keyStatus.textContent = "جاري فحص النماذج المتاحة لمفتاحك...";
-
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
-        );
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data?.error?.message || `رمز الخطأ ${res.status}`);
-        }
-
-        const supported = (data.models || [])
-          .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
-          .map((m) => m.name.replace(/^models\//, ""));
-
-        if (supported.length > 0) {
-          const currentVal = modelSelect.value;
-          const keepCustom = currentVal === "custom";
-          modelSelect.innerHTML = "";
-
-          supported.forEach((name) => {
-            const opt = document.createElement("option");
-            opt.value = name;
-            opt.textContent = name;
-            modelSelect.appendChild(opt);
-          });
-
-          const customOpt = document.createElement("option");
-          customOpt.value = "custom";
-          customOpt.textContent = "نموذج مخصص (اكتبه يدوياً)";
-          modelSelect.appendChild(customOpt);
-
-          if (!keepCustom && supported.includes(currentVal)) {
-            modelSelect.value = currentVal;
-          } else if (supported.includes("gemini-2.5-flash")) {
-            modelSelect.value = "gemini-2.5-flash";
-          } else {
-            modelSelect.value = supported[0];
-          }
-
-          localStorage.setItem(MODEL_STORAGE, modelSelect.value);
-          toggleCustomModelInput();
-          keyStatus.textContent = `تم العثور على ${supported.length} نموذج متاح. النموذج الحالي: ${getActiveModel()}`;
-        } else {
-          keyStatus.textContent = "تم الاتصال ولكن لم يتم العثور على نماذج تدعم التوليد.";
-        }
-      } catch (err) {
-        keyStatus.textContent = `تعذر فحص النماذج: ${err.message}`;
-      } finally {
-        fetchModelsBtn.disabled = false;
-      }
-    });
-
-    async function requestModel(apiKey, modelName, prompt) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [{ text: prompt }]
-            }
-          ]
-        })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        const apiMessage = data?.error?.message || `رمز الخطأ ${response.status}`;
-        const error = new Error(apiMessage);
-        error.status = response.status;
-        throw error;
-      }
-
-      const parts = data?.candidates?.[0]?.content?.parts || [];
-      return parts
-        .map((part) => part.text || "")
-        .join("")
-        .trim();
-    }
-
-    function isHighDemandError(err) {
-      return (
-        err.status === 503 ||
-        err.status === 429 ||
-        /high demand|overloaded|unavailable|try again/i.test(err.message)
-      );
-    }
-
-    function saveHistoryItem(modelName, prompt, reply) {
-      const existing = JSON.parse(localStorage.getItem(HISTORY_STORAGE) || "[]");
-      const updated = [
-        {
-          time: new Date().toLocaleString("ar-DZ"),
-          model: modelName,
-          prompt,
-          reply
-        },
-        ...existing
-      ].slice(0, 8);
-      localStorage.setItem(HISTORY_STORAGE, JSON.stringify(updated));
-      renderHistory();
-    }
-
-    function renderHistory() {
-      const items = JSON.parse(localStorage.getItem(HISTORY_STORAGE) || "[]");
-      if (!items.length) {
-        historyList.innerHTML = '<div class="status" style="margin: 0;">لا توجد تحليلات محفوظة بعد.</div>';
-        return;
-      }
-
-      historyList.innerHTML = "";
-      items.forEach((entry) => {
-        const div = document.createElement("div");
-        div.className = "history-item";
-        div.innerHTML = `
-          <div class="history-meta">${entry.time} — النموذج: ${entry.model}</div>
-          <div class="history-prompt">${entry.prompt}</div>
-          <div class="history-preview">${entry.reply}</div>
-        `;
-        historyList.appendChild(div);
-      });
-    }
-
-    clearHistoryBtn.addEventListener("click", () => {
-      localStorage.removeItem(HISTORY_STORAGE);
-      renderHistory();
-    });
-
-    copyResultBtn.addEventListener("click", async () => {
-      const text = resultBox.textContent.trim();
-      if (!text || text === "ستظهر نتيجة التحليل هنا...") return;
-      try {
-        await navigator.clipboard.writeText(text);
-        copyResultBtn.textContent = "تم النسخ";
-        setTimeout(() => {
-          copyResultBtn.textContent = "نسخ النتيجة";
-        }, 1500);
-      } catch {
-        resultBox.textContent = text;
-      }
-    });
-
-    analyzeBtn.addEventListener("click", async () => {
-      const apiKey = (localStorage.getItem(KEY_STORAGE) || apiKeyInput.value).trim();
-      const rawPrompt = promptInput.value.trim();
-      const primaryModel = getActiveModel();
-
-      if (!apiKey) {
-        resultBox.textContent = "يرجى إدخال وحفظ مفتاح الربط أولاً.";
-        return;
-      }
-
-      if (!rawPrompt) {
-        resultBox.textContent = "يرجى كتابة مهمة العمل أو اختيار قالب جاهز قبل الضغط على تحليل فوري.";
-        return;
-      }
-
-      const finalPrompt = `أجب باللغة العربية الفصحى الواضحة والمنظمة:\n\n${rawPrompt}`;
-      analyzeBtn.disabled = true;
-
-      try {
-        let replyText = "";
-        let lastError = null;
-        let usedModel = primaryModel;
-
-        for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
-          resultBox.textContent =
-            attempt === 1
-              ? `جاري التحليل باستخدام النموذج (${primaryModel})...`
-              : `الخادم مضغوط مؤقتاً، جاري إعادة المحاولة (${attempt}/${MAX_RETRIES})...`;
-
-          try {
-            replyText = await requestModel(apiKey, primaryModel, finalPrompt);
-            lastError = null;
-            break;
-          } catch (err) {
-            lastError = err;
-            if (isHighDemandError(err) && attempt < MAX_RETRIES) {
-              await sleep(1500);
-              continue;
-            }
-            break;
-          }
-        }
-
-        if (lastError && isHighDemandError(lastError) && primaryModel !== "gemini-2.5-flash-lite") {
-          usedModel = "gemini-2.5-flash-lite";
-          resultBox.textContent = "الضغط مستمر على النموذج الحالي، جاري التحويل إلى نموذج بديل سريع...";
-          replyText = await requestModel(apiKey, usedModel, finalPrompt);
-        } else if (lastError) {
-          throw lastError;
-        }
-
-        const cleanReply = replyText || "تم استلام الاستجابة ولكن لم يظهر نص.";
-        resultBox.textContent = cleanReply;
-        saveHistoryItem(usedModel, rawPrompt, cleanReply);
-      } catch (error) {
-        resultBox.textContent = `تعذر إتمام التحليل: ${error.message}`;
-      } finally {
-        analyzeBtn.disabled = false;
-      }
-    });
-  </script>
+<h1>SMART COMPANY AI</h1>
+<div class="sub">شركتك الذكية • تبحث في النت • أنت صاحب القرار</div>
+
+<div class="box" id="keybox">
+  <b>🔑 مفتاح Gemini (مرة واحدة)</b>
+  <p style="font-size:12px;color:#888;margin:6px 0">من aistudio.google.com ← Get API key. يتحفظ في هاتفك فقط.</p>
+  <input id="key" placeholder="AIza..." type="password">
+  <button onclick="saveKey()">حفظ المفتاح</button>
+</div>
+
+<div class="box">
+  <b>🧬 ذاكرة الشركة</b> <span id="msave" class="tag"></span>
+  <input id="m1" placeholder="المشروع / نوع التجارة" style="margin-top:8px">
+  <input id="m2" placeholder="الميزانية المتاحة (دج)">
+  <input id="m3" placeholder="المنتجات الحالية أو المهتم بها">
+  <input id="m4" placeholder="المدينة وطريقة التوصيل">
+  <textarea id="m5" placeholder="ملاحظات (خبرتك، أهدافك، قيودك...)" style="min-height:55px"></textarea>
+</div>
+
+<div class="box">
+  <b>🧠 المدير الذكي</b>
+  <textarea id="cmd" placeholder="مثال: ابحث لي عن منتج مربح بميزانية 10000 دج" style="margin-top:8px"></textarea>
+  <button id="go" onclick="run(document.getElementById('cmd').value)">إرسال الأمر</button>
+  <button id="scan" class="alt" onclick="run('')">🔎 فتّش لي عن فرص بوحدك</button>
+</div>
+
+<div id="out"></div>
+
+<div class="box"><b>🗂️ التقارير السابقة</b><div id="hist"></div></div>
+
+<script>
+var MODEL="gemini-2.5-flash";
+var DEPTS=[
+ ["🔍","دراسة السوق","ابحث في النت الآن عن المنتجات الرايجة والمطلوبة في الجزائر، المنافسين، الأسعار الحالية والفرص. اذكر منتجات محددة وأسعارها التقريبية.",1],
+ ["📣","التسويق","اعتمادا على دراسة السوق، اقترح استراتيجية تسويق مجانية أو رخيصة وأفكار إعلانات ومحتوى لفيسبوك وإنستغرام وتيك توك، وابحث عما يخدم حالياً.",1],
+ ["💰","المبيعات","حدد العميل المستهدف وطريقة البيع (الدفع عند الاستلام...) والتسعير مقارنة بأسعار السوق الحالية.",1],
+ ["📦","العمليات","ابحث عن موردين وطرق تموين وتوصيل واقعية في الجزائر (محلي أو استيراد) مع التكاليف التقريبية.",1],
+ ["🧮","المالية والمحاسبة","احسب رأس المال والمصاريف وسعر التكلفة وهامش الربح ونقطة التعادل والمخاطر بالدينار، اعتماداً على الأرقام السابقة.",0],
+ ["⚙️","التكنولوجيا والأتمتة","اقترح أدوات مجانية وأتمتة تناسب شخصاً يخدم من هاتف أندرويد فقط (متجر، واتساب، جداول).",0]
+];
+var SYS="أنت موظف ذكي في شركة تجارة إلكترونية جزائرية. أجب بالعربية البسيطة (لمسة دارجة جزائرية مقبولة)، بإيجاز ونقاط واضحة. العملة دج والميزانية محدودة. اعتمد على نتائج البحث الحقيقية، ولا تختلق أرقاماً: إن لم تجد معلومة قل ذلك. ميّز بين الأرقام المؤكدة والتقديرات.";
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#+\s*/gm,"").replace(/^\*\s/gm,"• ").replace(/\n/g,"<br>")}
+function load(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function getKey(){try{return localStorage.getItem("sc_key")||""}catch(e){return""}}
+function saveKey(){var k=document.getElementById("key").value.trim();if(k.length<20){alert("المفتاح غير صحيح");return}try{localStorage.setItem("sc_key",k)}catch(e){}document.getElementById("keybox").style.display="none"}
+if(getKey())document.getElementById("keybox").style.display="none";
+
+var MF=["المشروع","الميزانية","المنتجات","المدينة والتوصيل","ملاحظات"];
+function memText(){
+  var o="";
+  try{var m=JSON.parse(localStorage.getItem("sc_mem")||"{}");for(var i=0;i<5;i++){if(m["m"+(i+1)])o+=MF[i]+": "+m["m"+(i+1)]+"\n"}}catch(e){}
+  var ap=load("sc_appr");if(ap.length)o+="قرارات وافق عليها صاحب الشركة سابقاً: "+ap.join(" | ")+"\n";
+  return o?"\n\nذاكرة الشركة (معلومات ثابتة، التزم بها ولا تسأل عنها):\n"+o:"";
+}
+var mt=null;
+function msaveNow(){var m={};for(var i=1;i<=5;i++)m["m"+i]=document.getElementById("m"+i).value.trim();try{localStorage.setItem("sc_mem",JSON.stringify(m))}catch(e){}var e=document.getElementById("msave");e.textContent="✔ تم الحفظ";setTimeout(function(){e.textContent=""},1500)}
+(function(){var m={};try{m=JSON.parse(localStorage.getItem("sc_mem")||"{}")}catch(e){}
+ for(var i=1;i<=5;i++){(function(k){var e=document.getElementById("m"+k);e.value=m["m"+k]||"";e.oninput=function(){clearTimeout(mt);mt=setTimeout(msaveNow,600)}})(i)}})();
+
+async function ask(prompt,useSearch){
+  var key=getKey();
+  if(!key){document.getElementById("keybox").style.display="block";return{t:"⚠️ أدخل مفتاح Gemini أولاً (فوق).",s:[]}}
+  var body={systemInstruction:{parts:[{text:SYS+memText()}]},contents:[{parts:[{text:prompt}]}]};
+  if(useSearch)body.tools=[{google_search:{}}];
+  for(var i=0;i<3;i++){
+    try{
+      var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent?key="+encodeURIComponent(key),
+        {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+      if(r.status==429||r.status==503){await sleep(15000);continue}
+      var j=await r.json();
+      if(j.error){if(r.status==400||r.status==403){return{t:"⚠️ مشكلة في المفتاح: "+j.error.message,s:[]}}await sleep(5000);continue}
+      var c=j.candidates&&j.candidates[0];
+      var t=c.content.parts.map(function(p){return p.text||""}).join("");
+      var s=[];var g=c.groundingMetadata&&c.groundingMetadata.groundingChunks;
+      if(g)g.forEach(function(x){if(x.web&&x.web.uri&&/^https:\/\//.test(x.web.uri)&&s.length<5)s.push({u:x.web.uri,n:x.web.title||x.web.uri})});
+      if(t)return{t:t,s:s};
+    }catch(e){await sleep(3000)}
+  }
+  return{t:"⚠️ تعذر الاتصال. تأكد من الإنترنت وأعد المحاولة بعد دقيقة.",s:[]};
+}
+function srcHtml(s){if(!s||!s.length)return"";return"<div class='src'>🔗 المصادر:"+s.map(function(x){return"<a href='"+esc(x.u)+"' target='_blank' rel='noopener'>"+esc(x.n)+"</a>"}).join("")+"</div>"}
+
+async function run(c){
+  c=(c||"").trim();var auto=!c;
+  if(auto)c="فتّش في النت عن أفضل فرص المنتجات للتجارة الإلكترونية في الجزائر حالياً المناسبة لميزانيتي ومعلوماتي في الذاكرة، واقترح الأفضل.";
+  document.getElementById("go").disabled=true;document.getElementById("scan").disabled=true;
+  var out=document.getElementById("out");
+  out.innerHTML='<div class="box"><b>📋 توزيع المهمة</b><div style="color:#aaa;font-size:13px;margin-top:6px">'+(auto?"🔎 بحث تلقائي عن فرص":esc(c))+'</div><div id="deps"></div><div id="fin"></div></div>';
+  var deps=document.getElementById("deps"),ctx="",results=[];
+  for(var i=0;i<DEPTS.length;i++){
+    var d=DEPTS[i],div=document.createElement("div");div.className="dept";
+    div.innerHTML="<h3>"+d[0]+" "+d[1]+"</h3><div class='wait'>"+(d[3]?"🌐 يبحث في النت...":"جاري التحليل...")+"</div>";deps.appendChild(div);
+    var p="أمر المدير: "+c+"\n\nمهمتك كقسم «"+d[1]+"»: "+d[2]+(ctx?"\n\nنتائج الأقسام السابقة:\n"+ctx:"");
+    var r=await ask(p,d[3]);
+    div.lastChild.className="";div.lastChild.innerHTML=fmt(r.t)+srcHtml(r.s);
+    ctx+="["+d[1]+"]\n"+r.t+"\n\n";results.push({n:d[1],i:d[0],t:r.t,s:r.s});
+    await sleep(2500);
+  }
+  var fin=document.getElementById("fin"),f=document.createElement("div");f.className="dept";f.style.borderRightColor="#fff";
+  f.innerHTML="<h3>🧠 تقرير المدير الذكي</h3><div class='wait'>جاري جمع النتائج...</div>";fin.appendChild(f);
+  var fp="أنت المدير الذكي. أمر صاحب الشركة: "+c+"\n\nنتائج الأقسام:\n"+ctx+"\nاكتب تقريراً موحداً قصيراً: 1) الخلاصة 2) التوصية الرئيسية 3) خطة عمل من 5 خطوات. ثم اكتب سطراً منفرداً بالضبط: [[قرارات]] وتحته قائمة (كل سطر يبدأ بـ - ) بالقرارات التي فيها مصاريف أو مخاطرة وتحتاج موافقة صاحب الشركة مع المبلغ التقريبي. لا تنفذ شيئاً، فقط اقترح.";
+  var rep=(await ask(fp,0)).t;
+  var parts=rep.split("[[قرارات]]"),body=parts[0],decs=[];
+  if(parts[1])parts[1].split("\n").forEach(function(l){l=l.trim();if(/^[-•*]/.test(l))decs.push({t:l.replace(/^[-•*]\s*/,""),s:""})});
+  f.lastChild.className="";f.lastChild.innerHTML=fmt(body);
+  var rec={id:Date.now(),cmd:auto?"🔎 بحث تلقائي عن فرص":c,body:body,res:results,decs:decs};
+  if(decs.length){
+    var dv=document.createElement("div");dv.className="dept";dv.style.borderRightColor="#e0b050";
+    dv.innerHTML="<h3>⚠️ قرارات تحتاج موافقتك</h3><div style='color:#888;font-size:12px'>لن ينفذ التطبيق أي شيء دون ضغطك.</div>";
+    decs.forEach(function(d){
+      var r=document.createElement("div");r.className="dec";
+      r.innerHTML="<span>"+esc(d.t)+"</span><button>موافق</button><button class='no'>رفض</button>";
+      var bs=r.getElementsByTagName("button");
+      function set(s){d.s=s;r.innerHTML="<span>"+esc(d.t)+"</span><b class='"+(s=="ok"?"ok":"rej")+"'>"+(s=="ok"?"✔ تمت الموافقة":"✖ مرفوض")+"</b>";
+        if(s=="ok"){var ap=load("sc_appr");ap.unshift(d.t);save("sc_appr",ap.slice(0,8))}hsave(rec)}
+      bs[0].onclick=function(){set("ok")};bs[1].onclick=function(){set("rej")};dv.appendChild(r);
+    });fin.appendChild(dv);
+  }
+  hsave(rec);
+  document.getElementById("go").disabled=false;document.getElementById("scan").disabled=false;
+}
+function hsave(rec){var h=load("sc_hist").filter(function(x){return x.id!==rec.id});h.unshift(rec);save("sc_hist",h.slice(0,10));drawHist()}
+function drawHist(){
+  var h=load("sc_hist"),el=document.getElementById("hist");
+  if(!h.length){el.innerHTML="<div class='hist'>لا توجد تقارير بعد</div>";return}
+  el.innerHTML="";
+  h.forEach(function(x){
+    var d=document.createElement("div");d.className="hist";
+    d.textContent="📄 "+x.cmd.slice(0,60)+" • "+new Date(x.id).toLocaleDateString("ar-DZ");
+    d.onclick=function(){
+      var html='<div class="box"><b>📄 '+esc(x.cmd)+'</b>';
+      x.res.forEach(function(r){html+='<div class="dept"><h3>'+r.i+' '+r.n+'</h3>'+fmt(r.t)+srcHtml(r.s)+'</div>'});
+      html+='<div class="dept" style="border-right-color:#fff"><h3>🧠 تقرير المدير</h3>'+fmt(x.body)+'</div>';
+      x.decs.forEach(function(q){html+='<div class="dec"><span>'+esc(q.t)+'</span><b class="'+(q.s=="ok"?"ok":q.s=="rej"?"rej":"")+'">'+(q.s=="ok"?"✔ موافق":q.s=="rej"?"✖ مرفوض":"⏳ معلّق")+'</b></div>'});
+      document.getElementById("out").innerHTML=html+'</div>';window.scrollTo(0,0);
+    };el.appendChild(d);
+  });
+}
+drawHist();
+</script>
 </body>
 </html>
