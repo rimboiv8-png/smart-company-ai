@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>SMART COMPANY AI - المتجر</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#e6e6e6;font-family:Arial,sans-serif;min-height:100vh;padding:14px;max-width:700px;margin:auto}
+h1{text-align:center;letter-spacing:2px;font-size:20px;background:linear-gradient(#fff,#8a8a8a);-webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0 12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;margin:0;padding:10px 4px;font-size:13px;background:#1a1a1a;color:#ccc;border:1px solid #444}
+.tabs button.on{background:linear-gradient(#e0e0e0,#8a8a8a);color:#000}
+.box{background:#0e0e0e;border:1px solid #3a3a3a;border-radius:14px;padding:12px;margin-bottom:12px}
+input,select,textarea{width:100%;background:#000;color:#fff;border:1px solid #666;border-radius:10px;padding:10px;font-size:14px;font-family:inherit;margin-bottom:8px}
+button{width:100%;margin-top:6px;padding:11px;background:linear-gradient(#e0e0e0,#8a8a8a);color:#000;font-weight:bold;border:none;border-radius:10px;font-size:15px}
+.alt{background:#222;color:#e0e0e0;border:1px solid #777}
+.sm{width:auto;padding:6px 10px;font-size:12px;margin:0}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #222;font-size:14px;align-items:center}
+.row:last-child{border:0}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:#080808;border:1px solid #333;border-radius:10px;padding:10px;text-align:center}
+.card b{display:block;font-size:18px;margin-top:4px}
+.g{color:#7fdc7f}.r{color:#e07070}.y{color:#e0b050}
+.warn{border:1px solid #e0b050;color:#e0b050;border-radius:8px;padding:8px;margin-bottom:8px;font-size:13px}
+.m{color:#888;font-size:12px}
+a{color:#9ab}
+#ai{line-height:1.8;font-size:14px}
+</style>
+</head>
+<body>
+<h1>SMART COMPANY AI • المتجر</h1>
+<div class="tabs" id="tabs"></div>
+<div id="v"></div>
+<script>
+function load(k,d){try{var x=JSON.parse(localStorage.getItem(k));return x==null?d:x}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert("⚠️ الذاكرة ممتلئة، حمّل نسخة احتياطية")}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function num(x){x=parseFloat(String(x).replace(",","."));return isNaN(x)?0:x}
+function dz(n){return Math.round(n).toLocaleString("en-US")+" دج"}
+var P=load("st_products",[]),O=load("st_orders",[]),E=load("st_expenses",[]);
+var tab="dash";
+function sv(){save("st_products",P);save("st_orders",O);save("st_expenses",E)}
+var TABS=[["dash","📊 لوحة"],["prod","📦 منتجات"],["ord","🧾 طلبات"],["exp","💸 مصاريف"]];
+function setTab(t){tab=t;draw()}
+function draw(){
+  var tb=document.getElementById("tabs");tb.innerHTML="";
+  TABS.forEach(function(x){var b=document.createElement("button");b.textContent=x[1];b.className=x[0]==tab?"on":"";b.onclick=function(){setTab(x[0])};tb.appendChild(b)});
+  var v=document.getElementById("v");
+  v.innerHTML=tab=="dash"?dash():tab=="prod"?prod():tab=="ord"?ord():exp();
+}
+function stats(){
+  var s={sales:0,profit:0,pend:0,pendN:0,ret:0,exp:0,stockV:0,done:0};
+  O.forEach(function(o){
+    if(o.st=="done"){s.sales+=o.pr*o.q;s.profit+=(o.pr-o.co)*o.q-o.dv;s.done++}
+    else if(o.st=="new"){s.pend+=o.pr*o.q;s.pendN++}
+    else if(o.st=="ret"){s.profit-=o.dv;s.ret++}
+  });
+  E.forEach(function(e){s.exp+=e.a});
+  P.forEach(function(p){s.stockV+=p.c*p.s});
+  s.net=s.profit-s.exp;return s;
+}
+function dash(){
+  var s=stats(),h="";
+  var low=P.filter(function(p){return p.s<=p.l});
+  low.forEach(function(p){h+='<div class="warn">⚠️ المخزون ينقص: <b>'+esc(p.n)+'</b> (بقى '+p.s+')</div>'});
+  h+='<div class="k">'+
+   '<div class="card">المبيعات المسلّمة<b>'+dz(s.sales)+'</b></div>'+
+   '<div class="card">الربح قبل المصاريف<b class="'+(s.profit>=0?"g":"r")+'">'+dz(s.profit)+'</b></div>'+
+   '<div class="card">المصاريف<b class="r">'+dz(s.exp)+'</b></div>'+
+   '<div class="card">الربح الصافي<b class="'+(s.net>=0?"g":"r")+'">'+dz(s.net)+'</b></div>'+
+   '<div class="card">طلبات قيد التسليم<b class="y">'+s.pendN+' ('+dz(s.pend)+')</b></div>'+
+   '<div class="card">مرتجعات<b>'+s.ret+'</b></div>'+
+   '<div class="card" style="grid-column:span 2">قيمة المخزون (بسعر التكلفة)<b>'+dz(s.stockV)+'</b></div></div>';
+  h+='<div class="box" style="margin-top:12px"><b>🧠 المدير يحلل أرقامك</b><div class="m">تحليل على بياناتك الحقيقية (يحتاج مفتاح Gemini المحفوظ).</div><button onclick="analyze()">حلل لي وضع الشركة</button><div id="ai" style="margin-top:8px"></div></div>';
+  h+='<div class="box"><button class="alt" onclick="backup()">💾 نسخة احتياطية</button><button class="alt" onclick="document.getElementById(\'imp\').click()">📂 استرجاع</button><input type="file" id="imp" accept=".json" style="display:none" onchange="restore(this.files[0])"><div class="m" style="margin-top:8px">الربح = (سعر البيع − التكلفة) × الكمية − التوصيل، للطلبات المسلّمة. المرتجع يخسّرك التوصيل.</div></div>';
+  h+='<div class="m" style="text-align:center"><a href="pro.html">← رجوع للمدير الذكي</a></div>';
+  return h;
+}
+function prod(){
+  var h='<div class="box"><b>➕ منتج جديد</b><input id="pn" placeholder="اسم المنتج"><input id="pc" type="number" inputmode="decimal" placeholder="سعر التكلفة (دج)"><input id="pp" type="number" inputmode="decimal" placeholder="سعر البيع (دج)"><input id="ps" type="number" inputmode="numeric" placeholder="الكمية في المخزون"><input id="pl" type="number" inputmode="numeric" placeholder="نبّهني إذا نقص المخزون عن (مثلا 3)"><button onclick="addP()">حفظ المنتج</button></div><div class="box"><b>📦 المنتجات ('+P.length+')</b>';
+  if(!P.length)h+='<div class="m">لا توجد منتجات.</div>';
+  P.forEach(function(p){
+    h+='<div class="row"><div>'+esc(p.n)+'<div class="m">تكلفة '+dz(p.c)+' • بيع '+dz(p.p)+' • ربح/قطعة '+dz(p.p-p.c)+'</div></div><div style="text-align:left"><b class="'+(p.s<=p.l?"r":"")+'">'+p.s+'</b><br><button class="sm alt" onclick="stockP('+p.id+')">+ مخزون</button> <button class="sm alt" onclick="delP('+p.id+')">🗑</button></div></div>';
+  });
+  return h+'</div>';
+}
+function addP(){
+  var n=document.getElementById("pn").value.trim();if(!n){alert("اكتب اسم المنتج");return}
+  P.push({id:Date.now(),n:n,c:num(document.getElementById("pc").value),p:num(document.getElementById("pp").value),s:Math.round(num(document.getElementById("ps").value)),l:Math.round(num(document.getElementById("pl").value))});
+  sv();draw();
+}
+function stockP(id){var q=prompt("كم قطعة تزيد في المخزون؟");if(q===null)return;P.forEach(function(p){if(p.id==id)p.s+=Math.round(num(q))});sv();draw()}
+function delP(id){if(!confirm("تمسح هذا المنتج؟ (الطلبات القديمة تبقى)"))return;P=P.filter(function(p){return p.id!=id});sv();draw()}
+var ST={new:"⏳ قيد التسليم",done:"✔ مسلّم",ret:"↩ مرتجع"};
+function ord(){
+  var h='<div class="box"><b>➕ طلب جديد</b>';
+  if(!P.length)h+='<div class="m">أضف منتجاً أولاً من تبويب «منتجات».</div>';
+  else{
+    h+='<select id="op">'+P.map(function(p){return'<option value="'+p.id+'">'+esc(p.n)+' (مخزون '+p.s+')</option>'}).join("")+'</select><input id="oq" type="number" inputmode="numeric" value="1" placeholder="الكمية"><input id="od" type="number" inputmode="decimal" placeholder="تكلفة التوصيل علينا (دج)"><input id="ocu" placeholder="اسم الزبون"><input id="oph" inputmode="tel" placeholder="رقم الهاتف"><button onclick="addO()">تسجيل الطلب (ينقص المخزون تلقائياً)</button>';
+  }
+  h+='</div><div class="box"><b>🧾 الطلبات ('+O.length+')</b>';
+  if(!O.length)h+='<div class="m">لا توجد طلبات.</div>';
+  O.slice().reverse().forEach(function(o){
+    h+='<div class="row"><div>'+esc(o.n)+' × '+o.q+'<div class="m">'+esc(o.cu||"—")+' '+esc(o.ph||"")+' • '+dz(o.pr*o.q)+' • '+new Date(o.id).toLocaleDateString("ar-DZ")+'</div></div><div style="text-align:left"><div class="m">'+ST[o.st]+'</div><select style="width:auto;padding:4px;margin:2px 0 0;font-size:12px" onchange="setSt('+o.id+',this.value)"><option value="">تغيير</option><option value="new">قيد التسليم</option><option value="done">مسلّم</option><option value="ret">مرتجع</option></select></div></div>';
+  });
+  return h+'</div>';
+}
+function addO(){
+  var pid=document.getElementById("op").value,q=Math.round(num(document.getElementById("oq").value));
+  var p=P.filter(function(x){return x.id==pid})[0];
+  if(!p||q<1){alert("تحقق من الكمية");return}
+  if(p.s<q&&!confirm("المخزون ("+p.s+") أقل من الكمية. تكمل؟"))return;
+  p.s-=q;
+  O.push({id:Date.now(),pid:p.id,n:p.n,q:q,pr:p.p,co:p.c,dv:num(document.getElementById("od").value),cu:document.getElementById("ocu").value.trim(),ph:document.getElementById("oph").value.trim(),st:"new"});
+  sv();draw();
+}
+function setSt(id,v){
+  if(!v)return;
+  O.forEach(function(o){
+    if(o.id!=id||o.st==v)return;
+    var p=P.filter(function(x){return x.id==o.pid})[0];
+    if(p){if(v=="ret")p.s+=o.q;else if(o.st=="ret")p.s-=o.q}
+    o.st=v;
+  });
+  sv();draw();
+}
+function exp(){
+  var tot=0;E.forEach(function(e){tot+=e.a});
+  var h='<div class="box"><b>➕ مصروف جديد</b><input id="et" placeholder="وش صرفت عليه؟ (إعلانات، تغليف...)"><input id="ea" type="number" inputmode="decimal" placeholder="المبلغ (دج)"><button onclick="addE()">حفظ</button></div><div class="box"><b>💸 المصاريف — المجموع '+dz(tot)+'</b>';
+  if(!E.length)h+='<div class="m">لا توجد مصاريف.</div>';
+  E.slice().reverse().forEach(function(e){h+='<div class="row"><div>'+esc(e.t)+'<div class="m">'+new Date(e.id).toLocaleDateString("ar-DZ")+'</div></div><div>'+dz(e.a)+' <button class="sm alt" onclick="delE('+e.id+')">🗑</button></div></div>'});
+  return h+'</div>';
+}
+function addE(){var t=document.getElementById("et").value.trim(),a=num(document.getElementById("ea").value);if(!t||a<=0){alert("اكتب الوصف والمبلغ");return}E.push({id:Date.now(),t:t,a:a});sv();draw()}
+function delE(id){E=E.filter(function(e){return e.id!=id});sv();draw()}
+function backup(){
+  var b=new Blob([JSON.stringify({P:P,O:O,E:E})],{type:"application/json"});var a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="store-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();
+}
+function restore(f){
+  if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);
+    function merge(cur,add){var ids={};cur.forEach(function(x){ids[x.id]=1});(add||[]).forEach(function(x){if(!ids[x.id])cur.push(x)});return cur}
+    P=merge(P,d.P);O=merge(O,d.O);E=merge(E,d.E);sv();draw();alert("✔ تم الاسترجاع")}catch(e){alert("ملف غير صالح")}};r.readAsText(f);
+}
+async function analyze(){
+  var key="";try{key=localStorage.getItem("sc_key")||""}catch(e){}
+  var out=document.getElementById("ai");
+  if(!key){out.textContent="⚠️ افتح المدير الذكي وأدخل مفتاح Gemini أولاً.";return}
+  out.textContent="جاري التحليل...";
+  var s=stats();
+  var data="المبيعات المسلّمة: "+Math.round(s.sales)+" دج\nالربح قبل المصاريف: "+Math.round(s.profit)+"\nالمصاريف: "+Math.round(s.exp)+"\nالربح الصافي: "+Math.round(s.net)+"\nطلبات قيد التسليم: "+s.pendN+"\nمرتجعات: "+s.ret+"\nقيمة المخزون: "+Math.round(s.stockV)+"\nالمنتجات: "+P.map(function(p){return p.n+" (تكلفة "+p.c+"، بيع "+p.p+"، مخزون "+p.s+")"}).join("؛ ");
+  var prompt="أنت المدير المالي الذكي لشركة تجارة إلكترونية جزائرية صغيرة. هذه أرقام صاحب الشركة الحقيقية:\n"+data+"\n\nحلل بإيجاز بالعربية البسيطة: 1) الوضع الحالي 2) أكبر خطر 3) أفضل منتج 4) ثلاث خطوات مقترحة. لا تنفذ شيئاً ولا تخترع أرقاماً غير موجودة. أي قرار فيه مصروف يُعرض كاقتراح فقط ليوافق عليه صاحب الشركة.";
+  var models=load("sc_models",["gemini-flash-latest"]);
+  for(var m=0;m<models.length;m++){
+    try{
+      var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+models[m]+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+      var j=await r.json();
+      if(j.error){out.textContent="⚠️ "+models[m]+": "+(j.error.message||"").slice(0,120);continue}
+      var t=j.candidates[0].content.parts.map(function(p){return p.text||""}).join("");
+      out.innerHTML=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");return;
+    }catch(e){out.textContent="⚠️ خطأ شبكة"}
+  }
+}
+draw();
+</script>
+</body>
+</html>
